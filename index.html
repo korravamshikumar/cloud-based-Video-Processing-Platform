@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>CloudClip — Video Studio</title>
+  <style>
+    :root{--bg:#0b1020;--panel:#121a2c;--panel2:#172139;--line:rgba(170,190,230,.15);--text:#f4f7ff;--muted:#9ba9c4;--purple:#9a8cff;--cyan:#69e4ed;--green:#59dfb5;--radius:22px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 8% 0%,rgba(117,91,255,.2),transparent 36%),radial-gradient(ellipse at 96% 15%,rgba(60,219,232,.12),transparent 28%),var(--bg)}
+    button,input{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}.app{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}
+    .sidebar{padding:27px 17px;border-right:1px solid var(--line);background:rgba(7,11,23,.62);display:flex;flex-direction:column;gap:35px}
+    .brand{display:flex;align-items:center;gap:12px;padding:0 10px}.brand-mark{width:43px;height:43px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,var(--purple),var(--cyan));color:#101426;box-shadow:0 9px 28px #7770ff36}.brand-mark svg{width:23px;height:23px}.brand-name{font-size:19px;font-weight:850;letter-spacing:-.6px}.brand-name span{color:var(--cyan)}.brand-caption{font-size:11px;color:var(--muted);margin-top:-4px}
+    .nav-label{font-size:10px;letter-spacing:1.8px;font-weight:800;color:#71809d;padding:0 12px;margin-bottom:10px}.nav{display:grid;gap:7px}.nav-item{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:13px;color:var(--muted);font-weight:650;transition:.2s}.nav-item:hover,.nav-item.active{color:white;background:linear-gradient(90deg,#9584ff2c,#69e4ed0b)}.nav-item.active{box-shadow:inset 3px 0 var(--purple)}.nav-icon{width:20px;text-align:center;font-size:17px}
+    .sidebar-bottom{margin-top:auto}.plan-card{border:1px solid var(--line);border-radius:17px;padding:16px;background:linear-gradient(145deg,#9584ff20,#69e4ed08)}.plan-title{font-size:13px;font-weight:800;margin:0 0 5px}.plan-card p{font-size:12px;color:var(--muted);margin:0 0 12px}.plan-link{color:var(--cyan);font-size:12px;font-weight:800}
+    .main{width:100%;max-width:1600px;margin:auto;padding:29px clamp(18px,4vw,52px) 48px;min-width:0}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:35px}.crumb{font-size:13px;color:var(--muted)}.crumb strong{color:var(--text)}.top-actions{display:flex;align-items:center;gap:11px}.icon-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:#dce6ff;position:relative}.dot{position:absolute;width:6px;height:6px;background:#ff8eab;border-radius:50%;top:8px;right:8px}.avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#b8adff,#70e8ee);color:#11172a;font-weight:850}
+    .welcome{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:26px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);font-weight:850;margin-bottom:8px}h1{font-size:clamp(29px,3.2vw,43px);line-height:1.1;letter-spacing:-1.6px;margin:0 0 11px}.welcome p{max-width:610px;color:var(--muted);margin:0}.primary-btn{display:inline-flex;justify-content:center;align-items:center;gap:9px;border:0;border-radius:13px;padding:12px 17px;color:#0a1120;font-weight:850;background:linear-gradient(100deg,#b0a3ff,#71e9ef);box-shadow:0 8px 26px #7199ff25;transition:.2s;white-space:nowrap}.primary-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}.secondary-btn{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#ffffff07;color:var(--text);font-weight:700}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:23px}.stat{display:flex;align-items:center;gap:14px;padding:18px 19px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.stat-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:14px;background:#9584ff20;font-size:19px}.stat:nth-child(2) .stat-icon{background:#69e4ed17}.stat:nth-child(3) .stat-icon{background:#59dfb51a}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:23px;font-weight:850;letter-spacing:-.5px}.stat-note{font-size:11px;color:var(--green);font-weight:750;margin-left:5px}
+    .content-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:20px;align-items:start}.card{border:1px solid var(--line);background:linear-gradient(145deg,rgba(20,29,49,.96),rgba(15,22,39,.96));border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 50px #0000000c}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 23px 0}.card h2{font-size:17px;letter-spacing:-.3px;margin:0}.card-sub{font-size:12px;color:var(--muted);margin:5px 0 0}.step-pill{font-size:11px;font-weight:800;color:#d1caff;background:#9584ff20;border-radius:9px;padding:6px 9px;white-space:nowrap}
+    .drop{margin:20px 22px 14px;padding:28px 16px;min-height:218px;border:1.5px dashed #9584ff8c;border-radius:18px;background:linear-gradient(135deg,#9584ff12,#69e4ed08);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:.2s}.drop.dragover{border-color:var(--cyan);background:#69e4ed15;transform:scale(.995)}.upload-symbol{width:55px;height:55px;display:grid;place-items:center;border-radius:18px;background:#9584ff22;margin-bottom:12px;color:#c8c0ff}.upload-symbol svg{width:27px;height:27px}.drop-title{font-size:14px;font-weight:800;margin:0 0 5px}.drop-description{font-size:12px;color:var(--muted);margin:0 0 15px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #9584ff75;color:#e8e3ff;background:#9584ff1c;padding:10px 16px;border-radius:11px;font-size:12px;font-weight:800;cursor:pointer;transition:.2s}.btn:hover{background:#9584ff30}.hint{font-size:11px;color:#7e8ba7;margin:12px 0 0}.selected-file{display:none;width:calc(100% - 44px);margin:0 22px 14px;padding:12px;border:1px solid var(--line);background:#0b1223;border-radius:13px;align-items:center;gap:12px}.selected-file.visible{display:flex}.file-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:11px;background:#69e4ed16;flex-shrink:0}.file-details{min-width:0;flex:1}.file-name{font-size:12px;font-weight:800;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.file-size{font-size:11px;color:var(--muted)}.remove-file{border:0;background:transparent;color:var(--muted);font-size:21px}.options{padding:4px 22px 22px}.options-title{font-size:12px;color:#dce4f6;font-weight:800;margin:6px 0 12px}.option-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.option{display:flex;align-items:center;gap:9px;min-width:0;padding:11px 10px;border-radius:12px;border:1px solid var(--line);background:#0b12237a;cursor:pointer;transition:.2s}.option:has(input:checked){border-color:#9584ff9c;background:#9584ff18}.option input{accent-color:var(--purple);width:15px;height:15px;margin:0;flex-shrink:0}.option-icon{font-size:16px}.option-name{font-size:11px;font-weight:800}.option-desc{font-size:10px;color:var(--muted)}.upload-footer{border-top:1px solid var(--line);padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}.secure-note{font-size:11px;color:var(--muted)}.process-btn{padding:11px 15px}.status{color:var(--muted);font-size:12px;padding:0 22px 15px;min-height:4px}
+    .setting-panel{display:none;margin:12px 0 0;padding:14px 16px;border:1px solid #9584ff75;border-radius:12px;background:#0b1223}.setting-panel.visible{display:block}.setting-panel label{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#dbe3f4;font-size:12px;font-weight:700}.setting-panel select{min-width:140px;max-width:55%;padding:9px 12px;border:1px solid #6256a8;border-radius:9px;background:#18213a;color:#fff;font:inherit}.setting-help{font-size:10px;color:var(--muted);margin:8px 0 0}.trim-panel{display:none;margin:0 22px 20px;padding:16px;border:1px solid #9584ff75;border-radius:14px;background:#0b1223}.trim-panel.visible{display:block}.trim-panel h3{font-size:13px;margin:0 0 10px}.trim-preview{width:100%;max-height:300px;background:#050914;border-radius:10px;display:block;margin-bottom:14px}.trim-time-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.trim-control{display:flex;flex-direction:column;gap:7px;font-size:11px;color:#cbd5e1}.trim-control input[type=range]{width:100%;accent-color:var(--purple);cursor:pointer}.trim-time{font-weight:800;color:var(--cyan);font-variant-numeric:tabular-nums}.trim-help{font-size:10px;color:var(--muted);margin:10px 0 0}.trim-summary{font-size:11px;margin-top:10px;color:#c8c0ff;font-weight:800}
+    @media(max-width:650px){.trim-panel{margin:0 16px 18px}.trim-time-row{grid-template-columns:1fr}}
+
+    .thumbnail-panel{display:none;margin:0 22px 20px;padding:16px;border:1px solid #69e4ed75;border-radius:14px;background:#0b1223}.thumbnail-panel.visible{display:block}.thumbnail-panel h3{font-size:13px;margin:0 0 7px}.thumbnail-panel p{font-size:10px;color:var(--muted);margin:0 0 12px}.thumbnail-preview{width:100%;max-height:300px;display:block;background:#050914;border-radius:10px;margin-bottom:12px}.thumbnail-picker-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}.thumbnail-picker-row input[type=range]{width:100%;accent-color:var(--cyan)}.thumbnail-time{color:var(--cyan);font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}.thumbnail-frame{font-size:11px;color:#c8c0ff;margin-top:8px}.thumbnail-panel .secondary-btn{font-size:11px;padding:7px 10px}
+    @media(max-width:650px){.thumbnail-panel{margin:0 16px 18px}.thumbnail-picker-row{grid-template-columns:1fr}}
+
+    .side-stack{display:grid;gap:20px}.activity-list{padding:16px 22px 20px;display:grid;gap:18px}.activity{display:flex;align-items:center;gap:12px}.activity-thumb{width:52px;height:43px;display:grid;place-items:center;flex-shrink:0;border-radius:11px;background:linear-gradient(135deg,#343064,#1a6471);font-size:18px}.activity:nth-child(2) .activity-thumb{background:linear-gradient(135deg,#57375b,#7a5b35)}.activity:nth-child(3) .activity-thumb{background:linear-gradient(135deg,#254d53,#35316b)}.activity-info{min-width:0;flex:1}.activity-name{font-size:12px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.activity-meta{font-size:10px;color:var(--muted);margin-top:3px}.status-tag{font-size:10px;font-weight:850;color:var(--green);background:#59dfb51a;padding:5px 7px;border-radius:7px;white-space:nowrap}.empty{font-size:12px;color:var(--muted);text-align:center;padding:20px 5px}.tip{padding:20px;background:linear-gradient(135deg,#9584ff20,#69e4ed08)}.tip-head{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;margin-bottom:8px}.tip p{font-size:12px;color:var(--muted);margin:0}.tip-bullets{display:grid;gap:8px;margin-top:14px}.tip-bullets div{font-size:11px;color:#d6def1;display:flex;gap:8px}.tip-bullets span{color:var(--green)}
+    #videos{padding:0 22px 18px}#videos:empty{display:none}#videos .hint{text-align:center}
+    .toast{position:fixed;right:22px;bottom:22px;max-width:min(380px,calc(100vw - 44px));padding:13px 16px;border-radius:13px;border:1px solid var(--line);background:#172139;color:var(--text);box-shadow:0 15px 45px #0006;opacity:0;transform:translateY(10px);pointer-events:none;transition:.25s;z-index:5}.toast.show{opacity:1;transform:translateY(0)}
+    @media(max-width:1050px){.app{grid-template-columns:78px minmax(0,1fr)}.sidebar{padding:24px 10px}.brand{justify-content:center;padding:0}.brand-copy,.nav-label,.nav-text,.plan-card{display:none}.nav-item{justify-content:center;padding:13px 8px}.nav-icon{font-size:19px}.content-grid{grid-template-columns:minmax(0,1fr)}.side-stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:650px){.app{display:block}.sidebar{display:none}.main{padding:20px 14px 35px}.topbar{margin-bottom:27px}.welcome{align-items:flex-start;flex-direction:column}.welcome .primary-btn{width:100%}.stats{grid-template-columns:1fr;gap:9px}.stat{padding:13px 15px}.stat-value{font-size:20px}.content-grid{gap:15px}.side-stack{grid-template-columns:1fr}.card-head{padding:19px 17px 0}.drop{margin:17px 16px 13px;padding:23px 12px}.selected-file{width:calc(100% - 32px);margin:0 16px 13px}.options{padding:4px 16px 18px}.option-grid{grid-template-columns:1fr}.upload-footer{padding:14px 16px;align-items:flex-start;flex-direction:column}.process-btn{width:100%}.status{padding:0 16px 14px}.activity-list{padding:15px 17px 18px}h1{letter-spacing:-1px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" aria-label="Main navigation">
+    <a class="brand" href="#" aria-label="CloudClip home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17.5a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 7.4a5 5 0 0 1 1 9.9"/><path d="m10 10 4 2-4 2z"/></svg></span>
+      <span class="brand-copy"><span class="brand-name">Cloud<span>Clip</span></span><span class="brand-caption">VIDEO STUDIO</span></span>
+    </a>
+    <div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav">
+        <a class="nav-item active" href="#upload-card"><span class="nav-icon">◈</span><span class="nav-text">Overview</span></a>
+        <a class="nav-item" href="#upload-card"><span class="nav-icon">⇧</span><span class="nav-text">Upload video</span></a>
+        <a class="nav-item" href="#videos-card"><span class="nav-icon">▣</span><span class="nav-text">My videos</span></a>
+        <a class="nav-item" href="#tools-card"><span class="nav-icon">✦</span><span class="nav-text">Processing tools</span></a>
+      </nav>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="plan-card">
+        <div class="plan-title">☁ Your cloud workspace</div>
+        <p>Upload a video to start your next project. Processing tools run when connected to your backend.</p>
+        <a class="plan-link" href="#upload-card">Start a project ↗</a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="crumb">Workspace <span aria-hidden="true">/</span> <strong>Overview</strong></div>
+      <div class="top-actions">
+        <button class="icon-btn" type="button" aria-label="Notifications" title="Notifications">♧<span class="dot"></span></button>
+        <div class="avatar" aria-label="Guest profile">G</div>
+      </div>
+    </div>
+
+    <section class="welcome">
+      <div>
+        <div class="eyebrow">YOUR CREATIVE WORKSPACE</div>
+        <h1>Make every video<br>work harder<span style="color:var(--cyan)">.</span></h1>
+        <p>Upload, optimize, and transform your videos in one simple cloud workspace. Your next great clip starts here.</p>
+      </div>
+      <a class="primary-btn" href="#upload-card">＋ &nbsp; New project</a>
+    </section>
+
+    <section class="stats" aria-label="Workspace summary">
+      <div class="stat"><div class="stat-icon">▤</div><div><div class="stat-label">Videos in workspace</div><div class="stat-value" id="video-count">—</div></div></div>
+      <div class="stat"><div class="stat-icon">⟳</div><div><div class="stat-label">Jobs processing</div><div class="stat-value" id="job-count">— <span class="stat-note">live queue</span></div></div></div>
+      <div class="stat"><div class="stat-icon">✓</div><div><div class="stat-label">Workspace status</div><div class="stat-value" style="font-size:18px">Ready <span class="stat-note">●</span></div></div></div>
+    </section>
+
+    <div class="content-grid">
+      <section class="card" id="upload-card">
+        <div class="card-head">
+          <div><h2>Upload a video</h2><p class="card-sub">Choose a file and select what you want to do.</p></div>
+          <span class="step-pill">STEP 01 / 02</span>
+        </div>
+
+        <div id="drop" class="drop" tabindex="0" role="button" aria-label="Drop a video here or press Enter to choose a file">
+          <div class="upload-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M5 14v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"/></svg></div>
+          <p class="drop-title">Drop your video right here</p>
+          <p class="drop-description">or browse files from your computer</p>
+          <label class="btn" for="file">↑ &nbsp; Choose video</label>
+          <input id="file" type="file" accept="video/mp4,video/quicktime,video/x-matroska,video/x-msvideo,video/webm,video/*" hidden>
+          <p class="hint">MP4 · MOV · MKV · AVI · WEBM</p>
+        </div>
+
+        <div class="selected-file" id="selected-file" aria-live="polite">
+          <div class="file-icon">▶</div>
+          <div class="file-details"><div class="file-name" id="selected-name">video.mp4</div><div class="file-size" id="selected-size">Ready to upload</div></div>
+          <button class="remove-file" type="button" id="remove-file" aria-label="Remove selected file" title="Remove file">×</button>
+        </div>
+
+        <div class="options" id="tools-card">
+          <div class="options-title">What would you like to do?</div>
+          <div class="option-grid">
+            <label class="option"><input type="checkbox" name="operation" value="compress" checked><span class="option-icon">✧</span><span><span class="option-name">Compress video</span><br><span class="option-desc">Reduce file size</span></span></label>
+            <label class="option thumbnail-option"><input type="checkbox" name="operation" value="thumbnail"><span class="option-icon">▧</span><span><span class="option-name">Generate thumbnail <small class="optional-tag">OPTIONAL</small></span><br><span class="option-desc">Create a JPG preview image from your video</span></span></label>
+            <label class="option"><input type="checkbox" name="operation" value="convert"><span class="option-icon">⇄</span><span><span class="option-name">Convert format</span><br><span class="option-desc">MP4 or WebM</span></span></label>
+            <label class="option"><input type="checkbox" name="operation" value="audio"><span class="option-icon">♫</span><span><span class="option-name">Extract audio</span><br><span class="option-desc">Create an audio file</span></span></label>
+            <label class="option"><input type="checkbox" name="operation" value="resolution"><span class="option-icon">▣</span><span><span class="option-name">Change resolution</span><br><span class="option-desc">Choose a smaller size</span></span></label>
+            <label class="option"><input type="checkbox" name="operation" value="trim"><span class="option-icon">⌁</span><span><span class="option-name">Trim video</span><br><span class="option-desc">Keep only the best part</span></span></label>
+          </div>
+          <div class="setting-panel" id="convert-settings">
+            <label for="convert-format">Output video format
+              <select id="convert-format" name="convert-format">
+                <option value="mp4">MP4 (.mp4)</option>
+                <option value="webm">WebM (.webm)</option>
+                <option value="mov">MOV (.mov)</option>
+              </select>
+            </label>
+            <p class="setting-help">Choose the file format for the processed video.</p>
+          </div>
+          <div class="setting-panel" id="resolution-settings">
+            <label for="resolution-size">Output resolution
+              <select id="resolution-size" name="resolution-size">
+                <option value="original">Keep original</option>
+                <option value="1080p">1080p (Full HD)</option>
+                <option value="720p" selected>720p (HD)</option>
+                <option value="480p">480p (SD)</option>
+                <option value="360p">360p (Low)</option>
+              </select>
+            </label>
+            <p class="setting-help">The video will be scaled down to the selected maximum height; it will not be upscaled.</p>
+          </div>
+        </div>
+        <section class="trim-panel" id="trim-panel" aria-label="Trim video selection">
+          <h3>Select the part you want to keep</h3>
+          <video id="trim-preview" class="trim-preview" controls playsinline preload="metadata"></video>
+          <div class="trim-time-row">
+            <label class="trim-control">Start time <span id="trim-start-label" class="trim-time">00:00</span>
+              <input id="trim-start-range" type="range" min="0" max="1" step="0.1" value="0" aria-label="Trim start time">
+            </label>
+            <label class="trim-control">End time <span id="trim-end-label" class="trim-time">00:01</span>
+              <input id="trim-end-range" type="range" min="0.1" max="1" step="0.1" value="1" aria-label="Trim end time">
+            </label>
+          </div>
+          <div id="trim-summary" class="trim-summary">Choose a video to set the trim range.</div>
+          <p class="trim-help">Move the start and end sliders to choose the exact section. Use the video player to preview it.</p>
+        </section>
+        <section class="thumbnail-panel" id="thumbnail-panel" aria-label="Choose thumbnail frame">
+          <h3>Choose your thumbnail frame</h3>
+          <p>Move the slider or use the video player to find the exact frame you want as the JPG thumbnail.</p>
+          <video id="thumbnail-preview" class="thumbnail-preview" controls playsinline preload="metadata"></video>
+          <div class="thumbnail-picker-row">
+            <label class="trim-control" for="thumbnail-time-range">Frame position
+              <input id="thumbnail-time-range" type="range" min="0" max="1" step="0.1" value="0" aria-label="Thumbnail frame position">
+            </label>
+            <span id="thumbnail-time-label" class="thumbnail-time">00:00</span>
+          </div>
+          <div id="thumbnail-frame-summary" class="thumbnail-frame">Select a video, enable Generate thumbnail, then choose a frame.</div>
+        </section>
+        <div class="upload-footer">
+          <span class="secure-note">♢ &nbsp; Your files stay in your workspace.</span>
+          <button class="primary-btn process-btn" id="process-btn" type="button">Process video &nbsp; →</button>
+        </div>
+        <div id="upload-status" class="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <div class="side-stack">
+        <section class="card" id="videos-card">
+          <div class="card-head"><div><h2>Recent videos</h2><p class="card-sub">Your latest uploads and results</p></div><span class="step-pill">LIBRARY</span></div>
+          <div class="activity-list" id="video-placeholder">
+            <div class="empty">Your videos will appear here after you upload them.</div>
+          </div>
+          <div id="videos" class="videos"><p class="hint">Loading…</p></div>
+        </section>
+
+        <section class="card tip">
+          <div class="tip-head"><span style="font-size:20px">✦</span> A smoother workflow</div>
+          <p>Let the platform handle the heavy lifting. Select your processing tasks and the video worker can take it from there.</p>
+          <div class="tip-bullets">
+            <div><span>✓</span> Queue jobs for background processing</div>
+            <div><span>✓</span> Track results in one place</div>
+            <div><span>✓</span> Scale with additional Docker workers</div>
+          </div>
+          <div class="progress-line" aria-hidden="true"><span></span></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const fileInput = document.getElementById('file');
+  const drop = document.getElementById('drop');
+  const selected = document.getElementById('selected-file');
+  const selectedName = document.getElementById('selected-name');
+  const selectedSize = document.getElementById('selected-size');
+  const status = document.getElementById('upload-status');
+  const processButton = document.getElementById('process-btn');
+  const removeButton = document.getElementById('remove-file');
+  const toast = document.getElementById('toast');
+  const videos = document.getElementById('videos');
+  const placeholder = document.getElementById('video-placeholder');
+  let currentFile = null;
+  let toastTimer;
+
+  function formatBytes(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    const units = ['KB', 'MB', 'GB', 'TB'];
+    let size = bytes / 1024, i = 0;
+    while (size >= 1024 && i < units.length - 1) { size /= 1024; i++; }
+    return size.toFixed(size >= 100 ? 0 : 1) + ' ' + units[i];
+  }
+  function notify(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+  }
+  function selectFile(file) {
+    if (!file) return;
+    if (!file.type.startsWith('video/')) {
+      status.textContent = 'Please choose a video file.';
+      notify('That file does not look like a video. Please choose a video file.');
+      return;
+    }
+    currentFile = file;
+    selectedName.textContent = file.name;
+    selectedSize.textContent = formatBytes(file.size) + ' · Ready to upload';
+    selected.classList.add('visible');
+    status.textContent = 'Video selected. Choose your processing options, then continue.';
+    placeholder.style.display = 'none';
+    document.getElementById('upload-card').scrollIntoView({behavior:'smooth', block:'nearest'});
+  }
+  fileInput.addEventListener('change', () => selectFile(fileInput.files && fileInput.files[0]));
+  ['dragenter','dragover'].forEach(type => drop.addEventListener(type, event => {
+    event.preventDefault(); drop.classList.add('dragover');
+  }));
+  ['dragleave','drop'].forEach(type => drop.addEventListener(type, event => {
+    event.preventDefault(); drop.classList.remove('dragover');
+  }));
+  drop.addEventListener('drop', event => {
+    const file = event.dataTransfer && event.dataTransfer.files[0];
+    if (file) {
+      try {
+        const transfer = new DataTransfer();
+        transfer.items.add(file);
+        fileInput.files = transfer.files;
+      } catch (_) { /* Preview still works in browsers that restrict assigning files. */ }
+      selectFile(file);
+      fileInput.dispatchEvent(new Event('change', {bubbles:true}));
+    }
+  });
+  drop.addEventListener('click', event => {
+    if (event.target.closest('label')) return;
+    fileInput.click();
+  });
+  drop.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); fileInput.click(); }
+  });
+  removeButton.addEventListener('click', () => {
+    currentFile = null; fileInput.value = ''; selected.classList.remove('visible');
+    status.textContent = 'Video selection cleared.';
+    placeholder.style.display = '';
+  });
+  processButton.addEventListener('click', () => {
+    if (!currentFile) {
+      status.textContent = 'Choose a video first, then select the processing options.';
+      notify('Choose a video before starting a job.');
+      fileInput.click();
+      return;
+    }
+    const operations = [...document.querySelectorAll('input[name="operation"]:checked')].map(input => input.value);
+    if (!operations.length) {
+      status.textContent = 'Select at least one processing operation.';
+      notify('Please select at least one processing operation.');
+      return;
+    }
+    // The existing app.js may attach its own upload flow. This UI handler validates the form only.
+    // Connect this action to your backend when its upload/job endpoint is ready.
+    const event = new CustomEvent('cloudclip:process', {detail:{file:currentFile, operations}, bubbles:true});
+    document.dispatchEvent(event);
+    if (status.textContent.trim() === '' || status.textContent.includes('Choose a video first')) {
+      status.textContent = 'Ready to process ' + currentFile.name + '. Connect the process action to your backend API to submit this job.';
+      notify('Video selected. Backend job submission still needs to be connected.');
+    }
+  });
+
+  // Hide the initial loading placeholder when the existing app script populates the video list.
+  const observer = new MutationObserver(() => {
+    if (videos.children.length && !videos.textContent.includes('Loading')) placeholder.style.display = 'none';
+  });
+  observer.observe(videos, {childList:true, subtree:true, characterData:true});
+})();
+</script>
+<script src="app.js"></script>
+</body>
+</html>
